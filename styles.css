@@ -164,8 +164,19 @@ a { color: inherit; }
   gap: 24px; height: 68px;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   font-weight: 800;
-  text-decoration: none; font-size: 1.05rem;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 .nav { display: flex; gap: 24px; }
 .nav a {
