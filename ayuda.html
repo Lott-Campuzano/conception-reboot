@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayuda y solución de problemas — Conception</title>
+  <meta name="description" content="Centro de ayuda y solución de problemas de Conception: inicio rápido, edición de proyectos, formulario y contacto oficial.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="index.html"><img class="brand-icon" src="icon.svg" alt="" width="24" height="24"><span>Conception</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="index.html#trabajo">Trabajo</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#proceso">Proceso</a>
+      <a href="index.html#precios">Precios</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a href="ayuda.html" aria-current="page">Ayuda</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn solid small" href="index.html#contacto">Brief gratuito</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="panel-movil" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav id="panel-movil" class="mobile-nav" hidden aria-label="Secciones (móvil)">
+    <a href="index.html#trabajo">Trabajo</a>
+    <a href="index.html#servicios">Servicios</a>
+    <a href="index.html#proceso">Proceso</a>
+    <a href="index.html#precios">Precios</a>
+    <a href="index.html#contacto">Contacto</a>
+    <a href="ayuda.html" aria-current="page">Ayuda</a>
+  </nav>
+</header>
+
+<main class="shell cp-help-page">
+  <section class="cp-help-hero">
+    <p class="index">00 <span>/</span> autoservicio</p>
+    <h1 class="display h2">Ayuda y solución de problemas</h1>
+    <p class="lead">Cómo ejecutar Conception en local, actualizar <code>PROYECTOS</code>, usar el formulario de contacto estático y escribirnos únicamente por los canales oficiales.</p>
+    <div class="cp-help-pills">
+      <a href="#primeros-pasos">Primeros pasos</a>
+      <a href="#problemas">Problemas</a>
+      <a href="#contacto">Contacto oficial</a>
+      <a href="https://github.com/Lott-Campuzano/conception-reboot/blob/main/docs/DOCUMENTACION.md" target="_blank" rel="noopener noreferrer">Manual completo ↗</a>
+    </div>
+  </section>
+
+  <section id="primeros-pasos" class="cp-help-section">
+    <h2>Primeros pasos (Getting Started)</h2>
+    <pre class="cp-help-code"><code>git clone https://github.com/Lott-Campuzano/conception-reboot.git
+cd conception-reboot
+python3 -m http.server 4173</code></pre>
+  </section>
+
+  <section id="problemas" class="cp-help-section">
+    <h2>Problemas comunes y soluciones</h2>
+    <div class="cp-help-toolbar">
+      <label class="cp-sr-only" for="help-filter">Filtrar problemas de Conception</label>
+      <input id="help-filter" class="cp-help-search" type="search" placeholder="Filtrar: formulario, mailto, PROYECTOS, menú, fuentes…" autocomplete="off">
+      <button id="help-clear" class="btn ghost small" type="button">Limpiar</button>
+      <p id="help-count" class="mono-label" aria-live="polite">4 soluciones disponibles</p>
+    </div>
+    <div class="cp-help-list">
+      <details class="cp-help-item" data-help-item open>
+        <summary>El formulario de brief no envía un correo directo</summary>
+        <div class="cp-help-item-body"><p>Al ser un sitio estático sin backend, el formulario genera un enlace <code>mailto:lott-campuzano@proton.me</code> con tus datos precargados para enviarlo desde tu cliente de correo, o puedes abrir un Issue en GitHub.</p></div>
+      </details>
+      <details class="cp-help-item" data-help-item>
+        <summary>Las tarjetas de <code>PROYECTOS</code> no cargan</summary>
+        <div class="cp-help-item-body"><p>Comprueba la sintaxis de <code>app.js</code> con <code>node --check app.js</code> o revisa <code>F12 → Console</code>.</p></div>
+      </details>
+      <details class="cp-help-item" data-help-item>
+        <summary>El menú móvil no abre</summary>
+        <div class="cp-help-item-body"><p>Haz recarga forzada (<code>Ctrl+Shift+R</code>) y asegúrate de que JavaScript esté activo.</p></div>
+      </details>
+      <details class="cp-help-item" data-help-item>
+        <summary><code>JetBrains Mono</code> no carga sin internet</summary>
+        <div class="cp-help-item-body"><p>El sitio mantiene una fuente monoespaciada local de respaldo automáticamente.</p></div>
+      </details>
+    </div>
+    <p id="help-empty" class="cp-help-empty" hidden>No hay coincidencias con ese filtro. Prueba otro término o abre un Issue en GitHub.</p>
+  </section>
+
+  <section id="contacto" class="cp-help-section">
+    <h2>Contacto oficial</h2>
+    <p class="lead">Los únicos medios de contacto oficiales de Conception son GitHub Issues y correo electrónico.</p>
+    <div class="cp-help-contact-grid">
+      <article class="cp-help-card">
+        <h3>Abrir un Issue en GitHub</h3>
+        <p>Reporta bugs del sitio o sugiere mejoras indicando navegador y sección.</p>
+        <a class="btn solid small" href="https://github.com/Lott-Campuzano/conception-reboot/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue ↗</a>
+      </article>
+      <article class="cp-help-card">
+        <h3>Escribir por correo</h3>
+        <p>Contacto directo para proyectos, briefs y soporte de Conception.</p>
+        <a class="btn ghost small" href="mailto:lott-campuzano@proton.me?subject=%5BConception%5D%20Ayuda">lott-campuzano@proton.me</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><img class="brand-icon" src="icon.svg" alt="" width="24" height="24"><span>Conception</span></a>
+      <p class="footer-note">Aseguramos la experiencia de quien interactúa desde el hardware hasta el software.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Secciones del sitio">
+      <a href="index.html">Inicio</a>
+      <a href="ayuda.html" aria-current="page">Ayuda</a>
+      <a href="https://github.com/Lott-Campuzano/conception-reboot/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue</a>
+      <a href="mailto:lott-campuzano@proton.me">lott-campuzano@proton.me</a>
+    </nav>
+    <p class="footer-copy mono-label">© <span id="anio">2026</span> Conception · CC0</p>
+  </div>
+  <p class="shell footer-signature">
+    Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a>
+  </p>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
