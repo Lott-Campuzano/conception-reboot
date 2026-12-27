@@ -192,48 +192,9 @@ a { color: inherit; }
 .mobile-nav a:hover { color: var(--text); }
 
 /* ---------- portada ---------- */
-/* la portada es display puro sobre un fondo con luces y sombras:
-   dos nieblas de acento que derivan lento y una banda que barre */
-.hero { position: relative; overflow: hidden; padding-top: 170px; padding-bottom: 80px; }
+/* portada tipográfica sobre espacio limpio */
+.hero { position: relative; padding-top: 170px; padding-bottom: 80px; }
 .hero .display { position: relative; font-size: clamp(2.2rem, 6.8vw, 4.8rem); }
-
-/* capa de fondo: no captura el puntero */
-.hero-bg { position: absolute; inset: 0; pointer-events: none; }
-.hero-bg i { position: absolute; display: block; }
-
-/* nieblas de luz: un círculo difuminado por esquina */
-.glow {
-  width: 52vmin; aspect-ratio: 1; border-radius: 50%;
-  filter: blur(90px); opacity: .35;
-  animation: derivar 26s ease-in-out infinite alternate;
-  will-change: transform;
-}
-.glow-1 { background: var(--azul); top: -14%; left: -10%; }
-.glow-2 {
-  background: var(--morado); bottom: -28%; right: -8%;
-  animation-duration: 34s; animation-delay: -12s;
-}
-@keyframes derivar {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(9%, 12%) scale(1.18); }
-}
-
-/* banda que barre en diagonal (la sombra que pasa) */
-.beam {
-  inset: -60%;
-  background: linear-gradient(
-    115deg,
-    transparent 42%,
-    color-mix(in srgb, var(--text) 6%, transparent) 50%,
-    transparent 58%
-  );
-  animation: barrer 15s linear infinite;
-  will-change: transform;
-}
-@keyframes barrer {
-  from { transform: translateX(-35%); }
-  to   { transform: translateX(35%); }
-}
 
 /* ficha técnica: cápsula con los cuatro datos en una sola línea */
 .hero-specs {
@@ -525,6 +486,22 @@ a { color: inherit; }
 }
 .footer-nav a:hover { color: var(--text); }
 .footer-copy { align-self: end; }
+.footer-signature {
+  margin: 32px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  opacity: 0.78;
+}
+.footer-signature a {
+  color: inherit;
+  text-decoration: none;
+  transition: color .16s ease;
+}
+.footer-signature a:hover { color: var(--text); }
 
 /* ---------- reveal on scroll (JS añade .is-in) ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
@@ -556,7 +533,6 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ticker-track { animation: none; }
-  .glow, .beam { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .case, .case-art img { transition: none; }
   .case:hover, .case:hover .case-art img { transform: none; }
