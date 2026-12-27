@@ -1,3 +1,5 @@
+<p align="center"><img src="icon.svg" width="96" height="96" alt="Conception icon"></p>
+
 # conception-reboot
 
 [English](#english) · [Español](#español) · [Live Site](https://conception-v2.vercel.app)
