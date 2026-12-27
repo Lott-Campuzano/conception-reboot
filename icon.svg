@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" role="img" aria-label="Conception">
+  <rect width="100" height="100" rx="22" fill="#F97316"/>
+  <g fill="#0A0A0A">
+    <rect x="24" y="29" width="52" height="10" rx="5"/>
+    <rect x="24" y="45" width="52" height="10" rx="5"/>
+    <rect x="24" y="61" width="52" height="10" rx="5"/>
+  </g>
+</svg>
