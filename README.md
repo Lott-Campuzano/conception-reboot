@@ -75,6 +75,14 @@ License: **CC0-1.0**. Made by **Lott Campuzano**.
 
 <a id="español"></a>
 
+### Documentation & Help
+
+- **Full manual (Getting Started → Troubleshooting):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Interactive Help page:** <https://conception-v2.vercel.app/ayuda.html>
+- **Contact (only official channels):**
+  - Open a GitHub Issue: <https://github.com/Lott-Campuzano/conception-reboot/issues/new>
+  - Email: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
+
 ## Español
 
 Web de **Conception** — diseño gráfico y desarrollo web (mi primer negocio).
@@ -137,3 +145,11 @@ python3 -m http.server 8000
 ```
 
 Licencia **CC0-1.0**. Hecho por **Lott Campuzano**.
+
+### Documentación y Ayuda
+
+- **Manual completo (Getting Started → Problemas y soluciones):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Página de ayuda interactiva:** <https://conception-v2.vercel.app/ayuda.html>
+- **Contacto (únicos medios oficiales):**
+  - Abrir un Issue en GitHub: <https://github.com/Lott-Campuzano/conception-reboot/issues/new>
+  - Correo electrónico: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)

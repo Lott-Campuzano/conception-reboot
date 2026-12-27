@@ -139,8 +139,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   }
 
-  /* ── formulario: valida y confirma en el sitio (sin backend) ──
-     Sustituye el envío real por tu endpoint o servicio de correo. */
+  /* ── formulario: valida y genera enlace mailto real (sin backend) ── */
   const form = document.querySelector('.contact-form');
   if (form) {
     const estado = form.querySelector('.form-status');
@@ -151,9 +150,65 @@
         estado.textContent = 'Revisa los campos marcados.';
         return;
       }
-      form.reset(); // demo local: aquí iría el POST real
-      estado.textContent = 'Recibido. Te respondemos en menos de 24 h.';
+      const data = new FormData(form);
+      const nombre = String(data.get('nombre') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const tipo = String(data.get('tipo') || '').trim();
+      const presupuesto = String(data.get('presupuesto') || 'Sin definir').trim();
+      const mensaje = String(data.get('mensaje') || '').trim();
+      const subject = encodeURIComponent(`[Conception] ${tipo || 'Nuevo brief'} — ${nombre}`);
+      const body = encodeURIComponent(
+        `Nombre: ${nombre}\nCorreo: ${email}\nTipo: ${tipo}\nPresupuesto: ${presupuesto}\n\n${mensaje}`
+      );
+      const mailHref = `mailto:lott-campuzano@proton.me?subject=${subject}&body=${body}`;
+      estado.innerHTML = '';
+      const txt = document.createTextNode('Listo para enviar por los únicos medios oficiales: ');
+      const aMail = document.createElement('a');
+      aMail.href = mailHref;
+      aMail.textContent = 'lott-campuzano@proton.me';
+      aMail.style.textDecoration = 'underline';
+      const sep = document.createTextNode(' o ');
+      const aIssue = document.createElement('a');
+      aIssue.href = 'https://github.com/Lott-Campuzano/conception-reboot/issues/new';
+      aIssue.target = '_blank';
+      aIssue.rel = 'noopener noreferrer';
+      aIssue.textContent = 'abrir un Issue en GitHub';
+      aIssue.style.textDecoration = 'underline';
+      estado.append(txt, aMail, sep, aIssue, document.createTextNode('.'));
+      form.reset();
     });
+  }
+
+  /* ── filtro de ayuda (ayuda.html) ── */
+  const helpFilter = document.getElementById('help-filter');
+  const helpClear = document.getElementById('help-clear');
+  const helpCount = document.getElementById('help-count');
+  const helpEmpty = document.getElementById('help-empty');
+  const helpItems = Array.from(document.querySelectorAll('[data-help-item]'));
+  function updateHelpFilter() {
+    if (!helpFilter || !helpItems.length) return;
+    const q = helpFilter.value.trim().toLowerCase();
+    let visible = 0;
+    helpItems.forEach((item) => {
+      const ok = !q || item.textContent.toLowerCase().includes(q);
+      item.hidden = !ok;
+      if (ok) visible += 1;
+      if (q && ok) item.open = true;
+    });
+    if (helpCount) {
+      helpCount.textContent = visible === 1 ? '1 solución disponible' : `${visible} soluciones disponibles`;
+    }
+    if (helpEmpty) helpEmpty.hidden = visible > 0;
+  }
+  if (helpFilter && helpItems.length) {
+    helpFilter.addEventListener('input', updateHelpFilter);
+    if (helpClear) {
+      helpClear.addEventListener('click', () => {
+        helpFilter.value = '';
+        updateHelpFilter();
+        helpFilter.focus();
+      });
+    }
   }
 
   /* ── año del pie ── */
