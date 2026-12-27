@@ -44,10 +44,10 @@
       color: 'var(--morado)'
     },
     {
-      titulo: 'Galería Campuzano',
-      tipo: 'galería digital',
-      desc: 'Archivo de 30 obras con selección que cambia en cada visita.',
-      tags: ['galería', 'js puro', 'archivo'],
+      titulo: 'Mooral',
+      tipo: 'galería comunitaria',
+      desc: 'Galería comunitaria por invitación con curaduría y archivo interactivo (antes Galería Campuzano).',
+      tags: ['galería', 'supabase', 'archivo'],
       url: 'https://galeria-campuzano.vercel.app/',
       img: 'assets/case-galeria-campuzano.jpg',
       color: 'var(--celeste)'
